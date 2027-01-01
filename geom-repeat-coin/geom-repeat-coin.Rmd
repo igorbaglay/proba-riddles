@@ -1,0 +1,41 @@
+---
+title: "repeated coin win"
+output:
+  html_document: default
+  pdf_document: default
+date: "2026-12-31"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+	echo = TRUE,
+	message = FALSE,
+	warning = FALSE
+)
+library(distr)
+library(distrEx)
+
+```
+
+## Coin flipping question
+![original post](PreshTalwalkar-Oxford-Q.png)
+https://www.youtube.com/watch?v=TEeN1UA1e-8
+
+## Brute force
+
+```{r coin}
+t <- 0.8
+gameover <- 1 - t
+
+mean(rgeom(1e5, gameover))
+#qgeom(0.5, gameover) # if you want median
+```
+
+## Exact answer
+Using **distr** for this is an overkill, but is most straightforward.  On the other hand, Presh solved this by re-deriving the geometric series formula $\frac{t}{1-t}$ which is an overkill as well.
+
+```{r distr}
+g <- Geom(prob = gameover)
+E(g)
+```
+
