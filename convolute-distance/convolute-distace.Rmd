@@ -1,0 +1,40 @@
+---
+title: "convolution of squared uniforms"
+output:
+  pdf_document: default
+  html_document: default
+date: "2027-01-02"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(distr)
+```
+
+## The problem
+![the problem description](dist-random-points-on-square.png)
+
+Source: https://www.youtube.com/watch?v=CSmutquIKLY
+
+
+## Solution via Convolution
+
+For simplicity, only considering two adjacent sides here.  The distribution of the distance (D) is a convolution of two *Uniform* distributions squared.
+
+The answer is the upper tail of D > 1
+```{r convolute}
+X <- Unif()
+
+D <- sqrt(X^2 + X^2)
+
+p(D)(1, lower.tail=F)
+```
+
+## Check against the analytical answer
+
+$$P(d>l) = 1 - \frac{\pi}{4}$$
+
+```{r check}
+1-pi/4
+```
+
